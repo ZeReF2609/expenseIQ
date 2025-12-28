@@ -61,8 +61,8 @@ export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
                   </Badge>
                 </TableCell>
                 <TableCell className="font-medium">{expense.description}</TableCell>
-                <TableCell>{new Date(expense.date).toLocaleDateString()}</TableCell>
-                <TableCell className="text-right">{isClient ? currencyFormatter.format(expense.amount) : `$${expense.amount.toFixed(2)}`}</TableCell>
+                <TableCell>{isClient ? new Date(expense.date).toLocaleDateString() : ''}</TableCell>
+                <TableCell className="text-right">{isClient ? currencyFormatter.format(expense.amount) : ''}</TableCell>
               </TableRow>
             ))}
           </TableBody>
