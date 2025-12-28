@@ -16,6 +16,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { expenses } from '@/lib/data';
+import { useTranslation } from '@/hooks/use-translation';
 
 const monthlyData = expenses.reduce((acc, expense) => {
   const month = new Date(expense.date).toLocaleString('default', { month: 'short' });
@@ -37,11 +38,12 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function MonthlySpendingChart() {
+  const { t } = useTranslation();
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Monthly Spending Trend</CardTitle>
-        <CardDescription>A look at your spending over the past few months.</CardDescription>
+        <CardTitle>{t('charts.monthlySpending.title')}</CardTitle>
+        <CardDescription>{t('charts.monthlySpending.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>

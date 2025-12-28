@@ -26,9 +26,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useEffect, useState } from 'react';
 import { AddExpenseDialog } from '@/components/add-expense-dialog';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function ExpensesPage() {
   const [isClient, setIsClient] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     setIsClient(true);
@@ -42,19 +44,19 @@ export default function ExpensesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Expenses</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('expenses.title')}</h1>
         <div className="flex gap-2">
           <AddExpenseDialog>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
-              Add Expense
+              {t('expenses.addExpense')}
             </Button>
           </AddExpenseDialog>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
                 <FileDown className="mr-2 h-4 w-4" />
-                Export
+                {t('expenses.export')}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
@@ -66,18 +68,18 @@ export default function ExpensesPage() {
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>All Your Expenses</CardTitle>
-          <CardDescription>A detailed list of all your transactions.</CardDescription>
+          <CardTitle>{t('expenses.allExpenses')}</CardTitle>
+          <CardDescription>{t('expenses.listDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Category</TableHead>
-                <TableHead>Description</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Payment Method</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead>{t('expenses.table.category')}</TableHead>
+                <TableHead>{t('expenses.table.description')}</TableHead>
+                <TableHead>{t('expenses.table.date')}</TableHead>
+                <TableHead>{t('expenses.table.paymentMethod')}</TableHead>
+                <TableHead className="text-right">{t('expenses.table.amount')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -85,12 +87,12 @@ export default function ExpensesPage() {
                 <TableRow key={expense.id}>
                   <TableCell>
                     <Badge variant="outline" style={{ borderColor: expense.category.color, color: expense.category.color }}>
-                      {expense.category.name}
+                      {t(`categories.${expense.category.name.toLowerCase()}`)}
                     </Badge>
                   </TableCell>
                   <TableCell className="font-medium">{expense.description}</TableCell>
                   <TableCell>{isClient ? new Date(expense.date).toLocaleDateString() : ''}</TableCell>
-                  <TableCell>{expense.paymentMethod}</TableCell>
+                  <TableCell>{t(`paymentMethods.${expense.paymentMethod.replace(/\s+/g, '').toLowerCase()}`)}</TableCell>
                   <TableCell className="text-right">{isClient ? currencyFormatter.format(expense.amount) : ''}</TableCell>
                 </TableRow>
               ))}

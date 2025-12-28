@@ -18,6 +18,7 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
+import { useTranslation } from '@/hooks/use-translation';
 
 type CategoryChartData = {
   category: string;
@@ -30,6 +31,7 @@ type CategoryPieChartProps = {
 };
 
 export function CategoryPieChart({ data }: CategoryPieChartProps) {
+  const { t } = useTranslation();
   const chartConfig = React.useMemo(() => {
     const config: ChartConfig = {};
     data.forEach(item => {
@@ -44,8 +46,8 @@ export function CategoryPieChart({ data }: CategoryPieChartProps) {
   return (
     <Card className="flex flex-col">
       <CardHeader>
-        <CardTitle>Expenses by Category</CardTitle>
-        <CardDescription>Showing expense distribution for the current period.</CardDescription>
+        <CardTitle>{t('charts.categoryPie.title')}</CardTitle>
+        <CardDescription>{t('charts.categoryPie.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer

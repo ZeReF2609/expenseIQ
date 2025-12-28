@@ -1,0 +1,200 @@
+{
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "expenses": "Expenses",
+    "reports": "Reports",
+    "budgets": "Budgets",
+    "categories": "Categories",
+    "profile": "Profile & Settings",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "addExpense": "Add Expense",
+    "kpi": {
+      "totalExpenses": "Total Expenses (Month)",
+      "ofBudget": "of budget",
+      "topCategory": "Top Category",
+      "transactions": "Transactions",
+      "lastMonth": "in the last month"
+    },
+    "recentExpenses": {
+      "title": "Recent Expenses",
+      "description": "Here are your most recent transactions.",
+      "table": {
+        "category": "Category",
+        "description": "Description",
+        "date": "Date",
+        "amount": "Amount"
+      }
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "addExpense": "Add Expense",
+    "export": "Export",
+    "allExpenses": "All Your Expenses",
+    "listDescription": "A detailed list of all your transactions.",
+    "table": {
+      "category": "Category",
+      "description": "Description",
+      "date": "Date",
+      "paymentMethod": "Payment Method",
+      "amount": "Amount"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "generateReport": "Generate Report",
+    "expenseOverview": "Expense Overview",
+    "overviewDescription": "A summary of your expenses for the selected period.",
+    "pickDate": "Pick a date"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "addBudget": "Add Budget",
+    "overall": "Overall",
+    "spent": "Spent",
+    "of": "of",
+    "used": "used"
+  },
+  "categories": {
+    "title": "Categories",
+    "yourCategories": "Your Categories",
+    "manageCategories": "Manage your expense categories.",
+    "name": "Name",
+    "icon": "Icon",
+    "color": "Color",
+    "actions": "Actions",
+    "addNewCategory": "Add New Category",
+    "createNewCategory": "Create a new category for your expenses.",
+    "categoryName": "Category Name",
+    "categoryNamePlaceholder": "e.g., Shopping",
+    "addCategory": "Add Category",
+    "errorTitle": "Error",
+    "errorDescription": "Category name is required.",
+    "successTitle": "Success",
+    "successDescriptionAdd": "Category \"{{categoryName}}\" has been added.",
+    "successDescriptionDelete": "Category has been deleted.",
+    "food": "Food",
+    "transport": "Transport",
+    "utilities": "Utilities",
+    "entertainment": "Entertainment",
+    "health": "Health",
+    "other": "Other"
+  },
+  "profile": {
+    "title": "Profile & Settings",
+    "manageProfileCardTitle": "Manage Your Profile",
+    "manageProfileCardDescription": "In this section, you will be able to manage your profile information, such as your name, default currency, and monthly budget settings."
+  },
+  "settings": {
+    "title": "Appearance & Language",
+    "theme": {
+      "label": "Theme",
+      "placeholder": "Select a theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "description": "Select the theme for the application."
+    },
+    "language": {
+      "label": "Language",
+      "placeholder": "Select a language",
+      "en": "English",
+      "es": "Spanish",
+      "pt": "Portuguese",
+      "description": "Select the language for the application."
+    },
+    "saveButton": "Save Changes",
+    "toast": {
+        "title": "Settings saved",
+        "description": "Your new settings have been applied."
+    }
+  },
+  "charts": {
+    "categoryPie": {
+      "title": "Expenses by Category",
+      "description": "Showing expense distribution for the current period."
+    },
+    "dailySpending": {
+      "title": "Daily Spending",
+      "description": "Last 7 days"
+    },
+    "monthlySpending": {
+      "title": "Monthly Spending Trend",
+      "description": "A look at your spending over the past few months."
+    },
+    "paymentMethod": {
+      "title": "Spending by Payment Method",
+      "description": "How you are paying for your expenses."
+    }
+  },
+  "paymentMethods": {
+    "creditcard": "Credit Card",
+    "debitcard": "Debit Card",
+    "cash": "Cash",
+    "digitalwallet": "Digital Wallet"
+  },
+  "addExpense": {
+    "title": "Add Expense",
+    "description": "Enter the details of your expense. You can also scan a receipt.",
+    "scanReceiptButton": "Scan Receipt/Invoice",
+    "scanningButton": "Scanning",
+    "orSeparator": "OR",
+    "form": {
+        "description": {
+            "label": "Description",
+            "placeholder": "e.g., Lunch at a cafe"
+        },
+        "amount": {
+            "label": "Amount"
+        },
+        "tax": {
+            "label": "Tax (IGV)"
+        },
+        "date": {
+            "label": "Date",
+            "placeholder": "Pick a date"
+        },
+        "category": {
+            "label": "Category",
+            "placeholder": "Select a category"
+        },
+        "paymentMethod": {
+            "label": "Payment Method",
+            "placeholder": "Select a method"
+        },
+        "ruc": {
+            "label": "RUC",
+            "placeholder": "RUC from receipt"
+        },
+        "tag": {
+            "label": "Tag",
+            "personal": "Personal",
+            "reimbursable": "Reimbursable"
+        }
+    },
+    "submitButton": "Add Expense",
+    "scanningToast": {
+        "title": "Scanning Receipt...",
+        "description": "Please wait while we extract the details."
+    },
+    "scanSuccessToast": {
+        "title": "Receipt Scanned",
+        "description": "Expense details have been filled in."
+    },
+    "categoryPredictedToast": {
+        "title": "Category Predicted",
+        "description": "We've set the category to {{categoryName}}."
+    },
+    "scanFailedToast": {
+        "title": "Scan Failed",
+        "description": "Could not extract details from the receipt."
+    },
+    "expenseAddedToast": {
+        "title": "Expense Added",
+        "description": "Your expense has been successfully recorded."
+    }
+  }
+}

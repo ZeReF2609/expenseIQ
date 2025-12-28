@@ -1,0 +1,200 @@
+{
+  "sidebar": {
+    "dashboard": "Painel",
+    "expenses": "Despesas",
+    "reports": "Relatórios",
+    "budgets": "Orçamentos",
+    "categories": "Categorias",
+    "profile": "Perfil e Configurações",
+    "logout": "Sair"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "addExpense": "Adicionar Despesa",
+    "kpi": {
+      "totalExpenses": "Despesas Totais (Mês)",
+      "ofBudget": "do orçamento",
+      "topCategory": "Categoria Principal",
+      "transactions": "Transações",
+      "lastMonth": "no último mês"
+    },
+    "recentExpenses": {
+      "title": "Despesas Recentes",
+      "description": "Aqui estão suas transações mais recentes.",
+      "table": {
+        "category": "Categoria",
+        "description": "Descrição",
+        "date": "Data",
+        "amount": "Valor"
+      }
+    }
+  },
+  "expenses": {
+    "title": "Despesas",
+    "addExpense": "Adicionar Despesa",
+    "export": "Exportar",
+    "allExpenses": "Todas as Suas Despesas",
+    "listDescription": "Uma lista detalhada de todas as suas transações.",
+    "table": {
+      "category": "Categoria",
+      "description": "Descrição",
+      "date": "Data",
+      "paymentMethod": "Método de Pagamento",
+      "amount": "Valor"
+    }
+  },
+  "reports": {
+    "title": "Relatórios",
+    "generateReport": "Gerar Relatório",
+    "expenseOverview": "Visão Geral das Despesas",
+    "overviewDescription": "Um resumo de suas despesas para o período selecionado.",
+    "pickDate": "Escolha uma data"
+  },
+  "budgets": {
+    "title": "Orçamentos",
+    "addBudget": "Adicionar Orçamento",
+    "overall": "Geral",
+    "spent": "Gasto",
+    "of": "de",
+    "used": "usado"
+  },
+  "categories": {
+    "title": "Categorias",
+    "yourCategories": "Suas Categorias",
+    "manageCategories": "Gerencie suas categorias de despesas.",
+    "name": "Nome",
+    "icon": "Ícone",
+    "color": "Cor",
+    "actions": "Ações",
+    "addNewCategory": "Adicionar Nova Categoria",
+    "createNewCategory": "Crie uma nova categoria para suas despesas.",
+    "categoryName": "Nome da Categoria",
+    "categoryNamePlaceholder": "Ex: Compras",
+    "addCategory": "Adicionar Categoria",
+    "errorTitle": "Erro",
+    "errorDescription": "O nome da categoria é obrigatório.",
+    "successTitle": "Sucesso",
+    "successDescriptionAdd": "A categoria \"{{categoryName}}\" foi adicionada.",
+    "successDescriptionDelete": "A categoria foi excluída.",
+    "food": "Alimentação",
+    "transport": "Transporte",
+    "utilities": "Serviços",
+    "entertainment": "Entretenimento",
+    "health": "Saúde",
+    "other": "Outros"
+  },
+  "profile": {
+    "title": "Perfil e Configurações",
+    "manageProfileCardTitle": "Gerenciar Seu Perfil",
+    "manageProfileCardDescription": "Nesta seção, você poderá gerenciar as informações do seu perfil, como nome, moeda padrão e configurações de orçamento mensal."
+  },
+  "settings": {
+    "title": "Aparência e Idioma",
+    "theme": {
+      "label": "Tema",
+      "placeholder": "Selecione um tema",
+      "light": "Claro",
+      "dark": "Escuro",
+      "system": "Sistema",
+      "description": "Selecione o tema para a aplicação."
+    },
+    "language": {
+      "label": "Idioma",
+      "placeholder": "Selecione um idioma",
+      "en": "Inglês",
+      "es": "Espanhol",
+      "pt": "Português",
+      "description": "Selecione o idioma para a aplicação."
+    },
+    "saveButton": "Salvar Alterações",
+    "toast": {
+        "title": "Configurações salvas",
+        "description": "Suas novas configurações foram aplicadas."
+    }
+  },
+  "charts": {
+    "categoryPie": {
+      "title": "Despesas por Categoria",
+      "description": "Mostrando a distribuição de despesas do período atual."
+    },
+    "dailySpending": {
+      "title": "Gasto Diário",
+      "description": "Últimos 7 dias"
+    },
+    "monthlySpending": {
+      "title": "Tendência de Gasto Mensal",
+      "description": "Uma visão geral dos seus gastos nos últimos meses."
+    },
+    "paymentMethod": {
+      "title": "Gasto por Método de Pagamento",
+      "description": "Como você está pagando suas despesas."
+    }
+  },
+  "paymentMethods": {
+    "creditcard": "Cartão de Crédito",
+    "debitcard": "Cartão de Débito",
+    "cash": "Dinheiro",
+    "digitalwallet": "Carteira Digital"
+  },
+  "addExpense": {
+    "title": "Adicionar Despesa",
+    "description": "Insira os detalhes da sua despesa. Você также pode escanear um recibo.",
+    "scanReceiptButton": "Escanear Recibo/Fatura",
+    "scanningButton": "Escaneando",
+    "orSeparator": "OU",
+    "form": {
+        "description": {
+            "label": "Descrição",
+            "placeholder": "Ex: Almoço em um café"
+        },
+        "amount": {
+            "label": "Valor"
+        },
+        "tax": {
+            "label": "Imposto (IGV)"
+        },
+        "date": {
+            "label": "Data",
+            "placeholder": "Escolha uma data"
+        },
+        "category": {
+            "label": "Categoria",
+            "placeholder": "Selecione uma categoria"
+        },
+        "paymentMethod": {
+            "label": "Método de Pagamento",
+            "placeholder": "Selecione um método"
+        },
+        "ruc": {
+            "label": "RUC",
+            "placeholder": "RUC do recibo"
+        },
+        "tag": {
+            "label": "Etiqueta",
+            "personal": "Pessoal",
+            "reimbursable": "Reembolsável"
+        }
+    },
+    "submitButton": "Adicionar Despesa",
+    "scanningToast": {
+        "title": "Escaneando Recibo...",
+        "description": "Por favor, aguarde enquanto extraímos os detalhes."
+    },
+    "scanSuccessToast": {
+        "title": "Recibo Escaneado",
+        "description": "Os detalhes da despesa foram preenchidos."
+    },
+    "categoryPredictedToast": {
+        "title": "Categoria Prevista",
+        "description": "Definimos a categoria como {{categoryName}}."
+    },
+    "scanFailedToast": {
+        "title": "Falha no Escaneamento",
+        "description": "Não foi possível extrair os detalhes do recibo."
+    },
+    "expenseAddedToast": {
+        "title": "Despesa Adicionada",
+        "description": "Sua despesa foi registrada com sucesso."
+    }
+  }
+}

@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { AppLogo } from '@/components/app-logo';
+import { AppLogo } from '@/components/ui/app-logo';
 
 export default function RegisterPage() {
   return (

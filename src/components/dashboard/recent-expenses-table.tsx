@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Table,
@@ -19,6 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Expense } from '@/lib/types';
 import { userProfile } from '@/lib/data';
 import { useEffect, useState } from 'react';
+import { useTranslation } from '@/hooks/use-translation';
 
 type RecentExpensesTableProps = {
   expenses: Expense[];
@@ -26,6 +26,7 @@ type RecentExpensesTableProps = {
 
 export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
   const [isClient, setIsClient] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     setIsClient(true);
@@ -39,17 +40,17 @@ export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Expenses</CardTitle>
-        <CardDescription>Here are your most recent transactions.</CardDescription>
+        <CardTitle>{t('dashboard.recentExpenses.title')}</CardTitle>
+        <CardDescription>{t('dashboard.recentExpenses.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Category</TableHead>
-              <TableHead>Description</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>{t('dashboard.recentExpenses.table.category')}</TableHead>
+              <TableHead>{t('dashboard.recentExpenses.table.description')}</TableHead>
+              <TableHead>{t('dashboard.recentExpenses.table.date')}</TableHead>
+              <TableHead className="text-right">{t('dashboard.recentExpenses.table.amount')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -57,7 +58,7 @@ export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
               <TableRow key={expense.id}>
                 <TableCell>
                   <Badge variant="outline" style={{ borderColor: expense.category.color, color: expense.category.color }}>
-                    {expense.category.name}
+                    {t(`categories.${expense.category.name.toLowerCase()}`)}
                   </Badge>
                 </TableCell>
                 <TableCell className="font-medium">{expense.description}</TableCell>

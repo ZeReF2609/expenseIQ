@@ -16,6 +16,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { expenses, type PaymentMethod } from '@/lib/data';
+import { useTranslation } from '@/hooks/use-translation';
 
 const paymentMethodData = expenses.reduce((acc, expense) => {
     const method = expense.paymentMethod;
@@ -47,17 +48,18 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function PaymentMethodChart() {
+  const { t } = useTranslation();
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Spending by Payment Method</CardTitle>
-        <CardDescription>How you are paying for your expenses.</CardDescription>
+        <CardTitle>{t('charts.paymentMethod.title')}</CardTitle>
+        <CardDescription>{t('charts.paymentMethod.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
           <BarChart
             accessibilityLayer
-            data={chartData}
+            data={chartData.map(d => ({ ...d, method: t(`paymentMethods.${d.method.replace(/\s+/g, '').toLowerCase()}`) }))}
             layout="vertical"
             margin={{
               top: 0,

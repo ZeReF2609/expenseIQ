@@ -5,10 +5,13 @@ import { DateRangePicker } from "@/components/reports/date-range-picker";
 import { CategoryPieChart } from "@/components/dashboard/category-pie-chart";
 import { categories, expenses } from "@/lib/data";
 import { DailySpendingChart } from "@/components/dashboard/daily-spending-chart";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function ReportsPage() {
+  const { t } = useTranslation();
+
     const categoryTotals = categories.map(cat => ({
-        category: cat.name,
+        category: t(`categories.${cat.name.toLowerCase()}`),
         amount: expenses
           .filter(exp => exp.category.id === cat.id)
           .reduce((sum, exp) => sum + exp.amount, 0),
@@ -32,16 +35,16 @@ export default function ReportsPage() {
   return (
     <div className="flex flex-col gap-6">
        <div className="flex justify-between items-center">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Reports</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('reports.title')}</h1>
             <div className="flex items-center gap-4">
                 <DateRangePicker />
-                <Button>Generate Report</Button>
+                <Button>{t('reports.generateReport')}</Button>
             </div>
        </div>
       <Card>
         <CardHeader>
-          <CardTitle>Expense Overview</CardTitle>
-          <CardDescription>A summary of your expenses for the selected period.</CardDescription>
+          <CardTitle>{t('reports.expenseOverview')}</CardTitle>
+          <CardDescription>{t('reports.overviewDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 md:grid-cols-2">
           <CategoryPieChart data={categoryTotals} />

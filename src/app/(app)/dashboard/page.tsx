@@ -15,9 +15,11 @@ import { MonthlySpendingChart } from '@/components/dashboard/monthly-spending-ch
 import { PaymentMethodChart } from '@/components/dashboard/payment-method-chart';
 import { useEffect, useState } from 'react';
 import { AddExpenseDialog } from '@/components/add-expense-dialog';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function DashboardPage() {
   const [isClient, setIsClient] = useState(false);
+  const { t } = useTranslation();
   
   useEffect(() => {
     setIsClient(true);
@@ -26,7 +28,7 @@ export default function DashboardPage() {
   const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
   
   const categoryTotals = categories.map(cat => ({
-    category: cat.name,
+    category: t(`categories.${cat.name.toLowerCase()}`),
     amount: expenses
       .filter(exp => exp.category.id === cat.id)
       .reduce((sum, exp) => sum + exp.amount, 0),
@@ -56,33 +58,33 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('dashboard.title')}</h1>
         <AddExpenseDialog>
           <Button>
             <PlusCircle className="mr-2 h-4 w-4" />
-            Add Expense
+            {t('dashboard.addExpense')}
           </Button>
         </AddExpenseDialog>
       </div>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <KpiCard
-          title="Total Expenses (Month)"
-          value={isClient ? currencyFormatter.format(totalExpenses) : `$${totalExpenses.toFixed(2)}`}
+          title={t('dashboard.kpi.totalExpenses')}
+          value={isClient ? currencyFormatter.format(totalExpenses) : ''}
           icon={<DollarSign />}
-          description={`${((totalExpenses / userProfile.monthlyBudget) * 100).toFixed(0)}% of budget`}
+          description={`${((totalExpenses / userProfile.monthlyBudget) * 100).toFixed(0)}% ${t('dashboard.kpi.ofBudget')}`}
         />
         <KpiCard
-          title="Top Category"
+          title={t('dashboard.kpi.topCategory')}
           value={topCategory.category}
           icon={<CreditCard />}
-          description={isClient ? currencyFormatter.format(topCategory.amount) : `$${topCategory.amount?.toFixed(2)}`}
+          description={isClient ? currencyFormatter.format(topCategory.amount) : ''}
         />
         <KpiCard
-          title="Transactions"
+          title={t('dashboard.kpi.transactions')}
           value={`+${expenses.length}`}
           icon={<ArrowDownUp />}
-          description="in the last month"
+          description={t('dashboard.kpi.lastMonth')}
         />
       </div>
 

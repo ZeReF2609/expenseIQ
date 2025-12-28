@@ -15,6 +15,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
+import { useTranslation } from '@/hooks/use-translation';
 
 type DailySpendingData = {
   date: string;
@@ -33,11 +34,12 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export function DailySpendingChart({ data }: DailySpendingChartProps) {
+  const { t } = useTranslation();
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Daily Spending</CardTitle>
-        <CardDescription>Last 7 days</CardDescription>
+        <CardTitle>{t('charts.dailySpending.title')}</CardTitle>
+        <CardDescription>{t('charts.dailySpending.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>

@@ -10,18 +10,20 @@ import { PlusCircle, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import type { Category } from '@/lib/types';
 import { toast } from '@/hooks/use-toast';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>(initialCategories);
   const [newCategoryName, setNewCategoryName] = useState('');
   const [newCategoryColor, setNewCategoryColor] = useState('#d50000');
+  const { t } = useTranslation();
 
   const handleAddCategory = () => {
     if (!newCategoryName) {
         toast({
             variant: 'destructive',
-            title: 'Error',
-            description: 'Category name is required.',
+            title: t('categories.errorTitle'),
+            description: t('categories.errorDescription'),
         });
         return;
     }
@@ -35,39 +37,39 @@ export default function CategoriesPage() {
     setNewCategoryName('');
     setNewCategoryColor('#d50000');
     toast({
-        title: 'Success',
-        description: `Category "${newCategory.name}" has been added.`,
+        title: t('categories.successTitle'),
+        description: t('categories.successDescriptionAdd', { categoryName: newCategory.name }),
     });
   };
 
   const handleDeleteCategory = (id: string) => {
     setCategories(prev => prev.filter(cat => cat.id !== id));
     toast({
-        title: 'Success',
-        description: 'Category has been deleted.',
+        title: t('categories.successTitle'),
+        description: t('categories.successDescriptionDelete'),
       });
   };
 
   return (
     <div className="flex flex-col gap-6">
         <div className="flex justify-between items-center">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Categories</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('categories.title')}</h1>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Your Categories</CardTitle>
-                        <CardDescription>Manage your expense categories.</CardDescription>
+                        <CardTitle>{t('categories.yourCategories')}</CardTitle>
+                        <CardDescription>{t('categories.manageCategories')}</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Icon</TableHead>
-                                    <TableHead>Color</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
+                                    <TableHead>{t('categories.name')}</TableHead>
+                                    <TableHead>{t('categories.icon')}</TableHead>
+                                    <TableHead>{t('categories.color')}</TableHead>
+                                    <TableHead className="text-right">{t('categories.actions')}</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -75,7 +77,7 @@ export default function CategoriesPage() {
                                     const Icon = category.icon ? Lucide[category.icon] as Lucide.LucideIcon: Lucide.Landmark;
                                     return (
                                         <TableRow key={category.id}>
-                                            <TableCell className="font-medium">{category.name}</TableCell>
+                                            <TableCell className="font-medium">{t(`categories.${category.name.toLowerCase()}`)}</TableCell>
                                             <TableCell>
                                                 <Icon className="h-5 w-5" style={{ color: category.color }} />
                                             </TableCell>
@@ -98,21 +100,21 @@ export default function CategoriesPage() {
             <div>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Add New Category</CardTitle>
-                        <CardDescription>Create a new category for your expenses.</CardDescription>
+                        <CardTitle>{t('categories.addNewCategory')}</CardTitle>
+                        <CardDescription>{t('categories.createNewCategory')}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="name">Category Name</Label>
+                            <Label htmlFor="name">{t('categories.categoryName')}</Label>
                             <Input 
                                 id="name" 
-                                placeholder="e.g., Shopping" 
+                                placeholder={t('categories.categoryNamePlaceholder')}
                                 value={newCategoryName}
                                 onChange={(e) => setNewCategoryName(e.target.value)}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="color">Color</Label>
+                            <Label htmlFor="color">{t('categories.color')}</Label>
                             <Input 
                                 id="color" 
                                 type="color" 
@@ -123,7 +125,7 @@ export default function CategoriesPage() {
                         </div>
                         <Button className="w-full" onClick={handleAddCategory}>
                             <PlusCircle className="mr-2 h-4 w-4" />
-                            Add Category
+                            {t('categories.addCategory')}
                         </Button>
                     </CardContent>
                 </Card>

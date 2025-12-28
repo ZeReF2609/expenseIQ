@@ -25,17 +25,19 @@ import { AppLogo } from './app-logo';
 import { userProfile } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from './ui/separator';
-
-const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/expenses', icon: ReceiptText, label: 'Expenses' },
-  { href: '/reports', icon: BarChart3, label: 'Reports' },
-  { href: '/budgets', icon: PiggyBank, label: 'Budgets' },
-  { href: '/categories', icon: Tags, label: 'Categories' },
-];
+import { useTranslation } from '@/hooks/use-translation';
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const navItems = [
+    { href: '/dashboard', icon: LayoutDashboard, label: t('sidebar.dashboard') },
+    { href: '/expenses', icon: ReceiptText, label: t('sidebar.expenses') },
+    { href: '/reports', icon: BarChart3, label: t('sidebar.reports') },
+    { href: '/budgets', icon: PiggyBank, label: t('sidebar.budgets') },
+    { href: '/categories', icon: Tags, label: t('sidebar.categories') },
+  ];
 
   return (
     <Sidebar>
@@ -67,9 +69,9 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <Link href="/profile">
-              <SidebarMenuButton isActive={pathname === '/profile'} tooltip="Profile">
+              <SidebarMenuButton isActive={pathname === '/profile'} tooltip={t('sidebar.profile')}>
                 <Cog />
-                <span>Profile</span>
+                <span>{t('sidebar.profile')}</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
@@ -87,9 +89,9 @@ export function AppSidebar() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Link href="/login">
-              <SidebarMenuButton tooltip="Logout">
+              <SidebarMenuButton tooltip={t('sidebar.logout')}>
                 <LogOut />
-                <span>Logout</span>
+                <span>{t('sidebar.logout')}</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>

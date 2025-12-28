@@ -44,6 +44,7 @@ import { toast } from '@/hooks/use-toast';
 import { extractReceiptData } from '@/ai/flows/automated-receipt-data-extraction';
 import { predictExpenseCategory } from '@/ai/flows/predictive-expense-categorization';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
+import { useTranslation } from '@/hooks/use-translation';
 
 const expenseSchema = z.object({
   description: z.string().min(1, { message: 'Description is required.' }),
@@ -66,6 +67,7 @@ type ExpenseFormValues = z.infer<typeof expenseSchema>;
 export function AddExpenseDialog({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
+  const { t } = useTranslation();
 
   const form = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseSchema),
@@ -89,8 +91,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
 
     setIsScanning(true);
     toast({
-      title: 'Scanning Receipt...',
-      description: 'Please wait while we extract the details.',
+      title: t('addExpense.scanningToast.title'),
+      description: t('addExpense.scanningToast.description'),
     });
 
     try {
@@ -111,8 +113,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
         form.setValue('date', new Date(extractedData.date));
 
         toast({
-          title: 'Receipt Scanned',
-          description: 'Expense details have been filled in.',
+          title: t('addExpense.scanSuccessToast.title'),
+          description: t('addExpense.scanSuccessToast.description'),
         });
         
         // Predict category based on description
@@ -121,8 +123,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
         if (matchedCategory) {
             form.setValue('categoryId', matchedCategory.id);
             toast({
-                title: 'Category Predicted',
-                description: `We've set the category to ${matchedCategory.name}.`,
+                title: t('addExpense.categoryPredictedToast.title'),
+                description: t('addExpense.categoryPredictedToast.description', { categoryName: t(`categories.${matchedCategory.name.toLowerCase()}`) }),
               });
         }
 
@@ -132,8 +134,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
       console.error('Error scanning receipt:', error);
       toast({
         variant: 'destructive',
-        title: 'Scan Failed',
-        description: 'Could not extract details from the receipt.',
+        title: t('addExpense.scanFailedToast.title'),
+        description: t('addExpense.scanFailedToast.description'),
       });
     } finally {
       setIsScanning(false);
@@ -143,8 +145,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
   const onSubmit = (data: ExpenseFormValues) => {
     console.log('Expense data:', data);
     toast({
-      title: 'Expense Added',
-      description: 'Your expense has been successfully recorded.',
+      title: t('addExpense.expenseAddedToast.title'),
+      description: t('addExpense.expenseAddedToast.description'),
     });
     setOpen(false);
     form.reset();
@@ -155,9 +157,9 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Add Expense</DialogTitle>
+          <DialogTitle>{t('addExpense.title')}</DialogTitle>
           <DialogDescription>
-            Enter the details of your expense. You can also scan a receipt.
+            {t('addExpense.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -171,12 +173,12 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
             {isScanning ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Scanning...
+                {t('addExpense.scanningButton')}...
               </>
             ) : (
               <>
                 <ScanLine className="mr-2 h-4 w-4" />
-                Scan Receipt/Invoice
+                {t('addExpense.scanReceiptButton')}
               </>
             )}
           </Button>
@@ -190,7 +192,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
         </div>
         <div className="relative text-center my-2">
           <span className="px-2 bg-background text-muted-foreground text-sm">
-            OR
+            {t('addExpense.orSeparator')}
           </span>
         </div>
 
@@ -201,9 +203,9 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{t('addExpense.form.description.label')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Lunch at a cafe" {...field} />
+                    <Input placeholder={t('addExpense.form.description.placeholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -215,7 +217,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Amount</FormLabel>
+                    <FormLabel>{t('addExpense.form.amount.label')}</FormLabel>
                     <FormControl>
                       <Input type="number" placeholder="0.00" {...field} />
                     </FormControl>
@@ -228,7 +230,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="tax"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tax (IGV)</FormLabel>
+                    <FormLabel>{t('addExpense.form.tax.label')}</FormLabel>
                     <FormControl>
                       <Input type="number" placeholder="0.00" {...field} />
                     </FormControl>
@@ -241,7 +243,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="date"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date</FormLabel>
+                    <FormLabel>{t('addExpense.form.date.label')}</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -255,7 +257,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                             {field.value ? (
                               format(field.value, 'PPP')
                             ) : (
-                              <span>Pick a date</span>
+                              <span>{t('addExpense.form.date.placeholder')}</span>
                             )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
@@ -282,20 +284,20 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="categoryId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Category</FormLabel>
+                    <FormLabel>{t('addExpense.form.category.label')}</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a category" />
+                          <SelectValue placeholder={t('addExpense.form.category.placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {categories.map((cat) => (
                           <SelectItem key={cat.id} value={cat.id}>
-                            {cat.name}
+                            {t(`categories.${cat.name.toLowerCase()}`)}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -309,21 +311,21 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="paymentMethod"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Payment Method</FormLabel>
+                    <FormLabel>{t('addExpense.form.paymentMethod.label')}</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a method" />
+                          <SelectValue placeholder={t('addExpense.form.paymentMethod.placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="Credit Card">Credit Card</SelectItem>
-                        <SelectItem value="Debit Card">Debit Card</SelectItem>
-                        <SelectItem value="Cash">Cash</SelectItem>
-                        <SelectItem value="Digital Wallet">Digital Wallet</SelectItem>
+                        <SelectItem value="Credit Card">{t('paymentMethods.creditcard')}</SelectItem>
+                        <SelectItem value="Debit Card">{t('paymentMethods.debitcard')}</SelectItem>
+                        <SelectItem value="Cash">{t('paymentMethods.cash')}</SelectItem>
+                        <SelectItem value="Digital Wallet">{t('paymentMethods.digitalwallet')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -338,9 +340,9 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                   name="ruc"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>RUC</FormLabel>
+                      <FormLabel>{t('addExpense.form.ruc.label')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="RUC from receipt" {...field} disabled />
+                        <Input placeholder={t('addExpense.form.ruc.placeholder')} {...field} disabled />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -351,7 +353,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 name="tag"
                 render={({ field }) => (
                   <FormItem className="space-y-3">
-                    <FormLabel>Tag</FormLabel>
+                    <FormLabel>{t('addExpense.form.tag.label')}</FormLabel>
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
@@ -362,13 +364,13 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                           <FormControl>
                             <RadioGroupItem value="Personal" />
                           </FormControl>
-                          <FormLabel className="font-normal">Personal</FormLabel>
+                          <FormLabel className="font-normal">{t('addExpense.form.tag.personal')}</FormLabel>
                         </FormItem>
                         <FormItem className="flex items-center space-x-2 space-y-0">
                           <FormControl>
                             <RadioGroupItem value="Reimbursable" />
                           </FormControl>
-                          <FormLabel className="font-normal">Reimbursable</FormLabel>
+                          <FormLabel className="font-normal">{t('addExpense.form.tag.reimbursable')}</FormLabel>
                         </FormItem>
                       </RadioGroup>
                     </FormControl>
@@ -380,7 +382,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
 
             <Button type="submit" className="w-full">
                 <Plus className="mr-2 h-4 w-4" />
-                Add Expense
+                {t('addExpense.submitButton')}
             </Button>
           </form>
         </Form>
