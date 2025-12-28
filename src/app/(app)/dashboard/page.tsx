@@ -14,6 +14,7 @@ import { expenses, categories, userProfile } from '@/lib/data';
 import { MonthlySpendingChart } from '@/components/dashboard/monthly-spending-chart';
 import { PaymentMethodChart } from '@/components/dashboard/payment-method-chart';
 import { useEffect, useState } from 'react';
+import { AddExpenseDialog } from '@/components/add-expense-dialog';
 
 export default function DashboardPage() {
   const [isClient, setIsClient] = useState(false);
@@ -56,10 +57,12 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Dashboard</h1>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add Expense
-        </Button>
+        <AddExpenseDialog>
+          <Button>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Expense
+          </Button>
+        </AddExpenseDialog>
       </div>
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useEffect, useState } from 'react';
+import { AddExpenseDialog } from '@/components/add-expense-dialog';
 
 export default function ExpensesPage() {
   const [isClient, setIsClient] = useState(false);
@@ -43,10 +44,12 @@ export default function ExpensesPage() {
       <div className="flex justify-between items-center">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Expenses</h1>
         <div className="flex gap-2">
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Add Expense
-          </Button>
+          <AddExpenseDialog>
+            <Button>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Add Expense
+            </Button>
+          </AddExpenseDialog>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
