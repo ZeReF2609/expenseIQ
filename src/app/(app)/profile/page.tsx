@@ -1,3 +1,5 @@
+'use client';
+
 import { SettingsForm } from "@/components/settings-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
