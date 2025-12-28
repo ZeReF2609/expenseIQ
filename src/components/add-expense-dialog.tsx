@@ -317,7 +317,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a method" />
-                        </Trigger>
+                        </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="Credit Card">Credit Card</SelectItem>
