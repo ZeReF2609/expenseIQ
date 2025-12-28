@@ -24,9 +24,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useEffect, useState } from 'react';
 
 export default function ExpensesPage() {
-  const currencyFormatter = new Intl.NumberFormat(undefined, {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const currencyFormatter = new Intl.NumberFormat(isClient ? undefined : 'en-US', {
     style: 'currency',
     currency: userProfile.defaultCurrency,
   });
@@ -81,7 +88,7 @@ export default function ExpensesPage() {
                   <TableCell className="font-medium">{expense.description}</TableCell>
                   <TableCell>{new Date(expense.date).toLocaleDateString()}</TableCell>
                   <TableCell>{expense.paymentMethod}</TableCell>
-                  <TableCell className="text-right">{currencyFormatter.format(expense.amount)}</TableCell>
+                  <TableCell className="text-right">{isClient ? currencyFormatter.format(expense.amount) : `$${expense.amount.toFixed(2)}`}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

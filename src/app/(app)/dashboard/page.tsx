@@ -1,5 +1,4 @@
 'use client';
-
 import {
   ArrowDownUp,
   CreditCard,
@@ -14,8 +13,15 @@ import { RecentExpensesTable } from '@/components/dashboard/recent-expenses-tabl
 import { expenses, categories, userProfile } from '@/lib/data';
 import { MonthlySpendingChart } from '@/components/dashboard/monthly-spending-chart';
 import { PaymentMethodChart } from '@/components/dashboard/payment-method-chart';
+import { useEffect, useState } from 'react';
 
 export default function DashboardPage() {
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
   
   const categoryTotals = categories.map(cat => ({
@@ -41,7 +47,7 @@ export default function DashboardPage() {
     return { date: dateStr, spending };
   });
 
-  const currencyFormatter = new Intl.NumberFormat(undefined, {
+  const currencyFormatter = new Intl.NumberFormat(isClient ? undefined : 'en-US', {
     style: 'currency',
     currency: userProfile.defaultCurrency,
   });
@@ -59,7 +65,7 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <KpiCard
           title="Total Expenses (Month)"
-          value={currencyFormatter.format(totalExpenses)}
+          value={isClient ? currencyFormatter.format(totalExpenses) : `$${totalExpenses.toFixed(2)}`}
           icon={<DollarSign />}
           description={`${((totalExpenses / userProfile.monthlyBudget) * 100).toFixed(0)}% of budget`}
         />
@@ -67,7 +73,7 @@ export default function DashboardPage() {
           title="Top Category"
           value={topCategory.category}
           icon={<CreditCard />}
-          description={currencyFormatter.format(topCategory.amount)}
+          description={isClient ? currencyFormatter.format(topCategory.amount) : `$${topCategory.amount?.toFixed(2)}`}
         />
         <KpiCard
           title="Transactions"

@@ -4,9 +4,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { budgets, categories, userProfile } from '@/lib/data';
 import { PlusCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function BudgetsPage() {
-  const currencyFormatter = new Intl.NumberFormat(undefined, {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const currencyFormatter = new Intl.NumberFormat(isClient ? undefined : 'en-US', {
     style: 'currency',
     currency: userProfile.defaultCurrency,
   });
@@ -32,11 +39,11 @@ export default function BudgetsPage() {
                 <CardTitle className="flex justify-between items-center">
                     <span>{budgetName}</span>
                     <span className={`text-lg font-semibold ${progress > 100 ? 'text-destructive' : ''}`}>
-                        {currencyFormatter.format(budget.amount)}
+                        {isClient ? currencyFormatter.format(budget.amount) : `$${budget.amount.toFixed(2)}`}
                     </span>
                 </CardTitle>
                 <CardDescription>
-                  Spent {currencyFormatter.format(budget.spent)} of {currencyFormatter.format(budget.amount)}
+                  Spent {isClient ? currencyFormatter.format(budget.spent) : `$${budget.spent.toFixed(2)}`} of {isClient ? currencyFormatter.format(budget.amount) : `$${budget.amount.toFixed(2)}`}
                 </CardDescription>
               </CardHeader>
               <CardContent>

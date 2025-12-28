@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Table,
   TableBody,
@@ -16,13 +18,20 @@ import {
 import { Badge } from '@/components/ui/badge';
 import type { Expense } from '@/lib/types';
 import { userProfile } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 type RecentExpensesTableProps = {
   expenses: Expense[];
 };
 
 export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
-  const currencyFormatter = new Intl.NumberFormat(undefined, {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const currencyFormatter = new Intl.NumberFormat(isClient ? undefined : 'en-US', {
     style: 'currency',
     currency: userProfile.defaultCurrency,
   });
@@ -53,7 +62,7 @@ export function RecentExpensesTable({ expenses }: RecentExpensesTableProps) {
                 </TableCell>
                 <TableCell className="font-medium">{expense.description}</TableCell>
                 <TableCell>{new Date(expense.date).toLocaleDateString()}</TableCell>
-                <TableCell className="text-right">{currencyFormatter.format(expense.amount)}</TableCell>
+                <TableCell className="text-right">{isClient ? currencyFormatter.format(expense.amount) : `$${expense.amount.toFixed(2)}`}</TableCell>
               </TableRow>
             ))}
           </TableBody>
