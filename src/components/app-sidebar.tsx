@@ -49,7 +49,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
@@ -66,7 +66,7 @@ export function AppSidebar() {
         <Separator className="my-2" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/profile" legacyBehavior passHref>
+            <Link href="/profile">
               <SidebarMenuButton isActive={pathname === '/profile'} tooltip="Profile">
                 <Cog />
                 <span>Profile</span>
@@ -86,7 +86,7 @@ export function AppSidebar() {
             </div>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/login" legacyBehavior passHref>
+            <Link href="/login">
               <SidebarMenuButton tooltip="Logout">
                 <LogOut />
                 <span>Logout</span>
