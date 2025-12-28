@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -31,11 +32,10 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { Textarea } from '@/components/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { categories, userProfile, type PaymentMethod } from '@/lib/data';
+import { categories, type ExpenseTag } from '@/lib/data';
 import { CalendarIcon, Loader2, Plus, ScanLine } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -43,6 +43,7 @@ import { ReactNode, useState } from 'react';
 import { toast } from '@/hooks/use-toast';
 import { extractReceiptData } from '@/ai/flows/automated-receipt-data-extraction';
 import { predictExpenseCategory } from '@/ai/flows/predictive-expense-categorization';
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 
 const expenseSchema = z.object({
   description: z.string().min(1, { message: 'Description is required.' }),
@@ -55,6 +56,9 @@ const expenseSchema = z.object({
     'Credit Card',
     'Digital Wallet',
   ]),
+  tag: z.enum(['Personal', 'Reimbursable']).optional(),
+  tax: z.coerce.number().optional(),
+  ruc: z.string().optional(),
 });
 
 type ExpenseFormValues = z.infer<typeof expenseSchema>;
@@ -71,6 +75,9 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
       date: new Date(),
       categoryId: '',
       paymentMethod: 'Credit Card',
+      tag: 'Personal',
+      tax: 0,
+      ruc: '',
     },
   });
 
@@ -99,6 +106,8 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
         
         form.setValue('description', description);
         form.setValue('amount', extractedData.total);
+        form.setValue('tax', extractedData.tax);
+        form.setValue('ruc', extractedData.ruc);
         form.setValue('date', new Date(extractedData.date));
 
         toast({
@@ -144,7 +153,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[480px]">
+      <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
           <DialogTitle>Add Expense</DialogTitle>
           <DialogDescription>
@@ -167,7 +176,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
             ) : (
               <>
                 <ScanLine className="mr-2 h-4 w-4" />
-                Scan Receipt
+                Scan Receipt/Invoice
               </>
             )}
           </Button>
@@ -200,7 +209,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 </FormItem>
               )}
             />
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               <FormField
                 control={form.control}
                 name="amount"
@@ -215,6 +224,19 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 )}
               />
               <FormField
+                control={form.control}
+                name="tax"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tax (IGV)</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="0.00" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
                 control={form.control}
                 name="date"
                 render={({ field }) => (
@@ -295,7 +317,7 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a method" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="Credit Card">Credit Card</SelectItem>
@@ -309,6 +331,53 @@ export function AddExpenseDialog({ children }: { children: ReactNode }) {
                 )}
               />
             </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                  control={form.control}
+                  name="ruc"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>RUC</FormLabel>
+                      <FormControl>
+                        <Input placeholder="RUC from receipt" {...field} disabled />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              <FormField
+                control={form.control}
+                name="tag"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Tag</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex items-center space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="Personal" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Personal</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="Reimbursable" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Reimbursable</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
             <Button type="submit" className="w-full">
                 <Plus className="mr-2 h-4 w-4" />
                 Add Expense

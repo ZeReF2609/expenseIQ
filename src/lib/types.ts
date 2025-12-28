@@ -18,16 +18,20 @@ export type Category = {
 
 export type PaymentMethod = 'Cash' | 'Debit Card' | 'Credit Card' | 'Digital Wallet';
 
+export type ExpenseTag = 'Personal' | 'Reimbursable';
+
 export type Expense = {
   id:string;
   date: string;
   amount: number;
+  tax: number;
   category: Category;
   categoryId: string;
   paymentMethod: PaymentMethod;
   description: string;
-  tag?: 'Personal' | 'Reimbursable';
+  tag?: ExpenseTag;
   receiptUrl?: string;
+  ruc?: string;
 };
 
 export type Budget = {
