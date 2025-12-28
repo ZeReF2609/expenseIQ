@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ArrowDownUp,
   CreditCard,
@@ -10,6 +12,8 @@ import { CategoryPieChart } from '@/components/dashboard/category-pie-chart';
 import { DailySpendingChart } from '@/components/dashboard/daily-spending-chart';
 import { RecentExpensesTable } from '@/components/dashboard/recent-expenses-table';
 import { expenses, categories, userProfile } from '@/lib/data';
+import { MonthlySpendingChart } from '@/components/dashboard/monthly-spending-chart';
+import { PaymentMethodChart } from '@/components/dashboard/payment-method-chart';
 
 export default function DashboardPage() {
   const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
@@ -80,6 +84,11 @@ export default function DashboardPage() {
         <div className="lg:col-span-3">
           <CategoryPieChart data={categoryTotals} />
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <MonthlySpendingChart />
+        <PaymentMethodChart />
       </div>
       
       <RecentExpensesTable expenses={expenses.slice(0, 5)} />
