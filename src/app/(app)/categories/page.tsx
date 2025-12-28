@@ -4,11 +4,50 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { categories } from '@/lib/data';
+import { categories as initialCategories } from '@/lib/data';
 import * as Lucide from 'lucide-react';
 import { PlusCircle, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import type { Category } from '@/lib/types';
+import { toast } from '@/hooks/use-toast';
 
 export default function CategoriesPage() {
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [newCategoryColor, setNewCategoryColor] = useState('#d50000');
+
+  const handleAddCategory = () => {
+    if (!newCategoryName) {
+        toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Category name is required.',
+        });
+        return;
+    }
+    const newCategory: Category = {
+      id: `cat-${Date.now()}`,
+      name: newCategoryName,
+      color: newCategoryColor,
+      icon: 'Shapes', // Default icon
+    };
+    setCategories(prev => [...prev, newCategory]);
+    setNewCategoryName('');
+    setNewCategoryColor('#d50000');
+    toast({
+        title: 'Success',
+        description: `Category "${newCategory.name}" has been added.`,
+    });
+  };
+
+  const handleDeleteCategory = (id: string) => {
+    setCategories(prev => prev.filter(cat => cat.id !== id));
+    toast({
+        title: 'Success',
+        description: 'Category has been deleted.',
+      });
+  };
+
   return (
     <div className="flex flex-col gap-6">
         <div className="flex justify-between items-center">
@@ -44,7 +83,7 @@ export default function CategoriesPage() {
                                                 <div className="w-4 h-4 rounded-full" style={{ backgroundColor: category.color }}></div>
                                             </TableCell>
                                             <TableCell className="text-right">
-                                                <Button variant="ghost" size="icon">
+                                                <Button variant="ghost" size="icon" onClick={() => handleDeleteCategory(category.id)}>
                                                     <Trash2 className="h-4 w-4" />
                                                 </Button>
                                             </TableCell>
@@ -65,13 +104,24 @@ export default function CategoriesPage() {
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="name">Category Name</Label>
-                            <Input id="name" placeholder="e.g., Shopping" />
+                            <Input 
+                                id="name" 
+                                placeholder="e.g., Shopping" 
+                                value={newCategoryName}
+                                onChange={(e) => setNewCategoryName(e.target.value)}
+                            />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="color">Color</Label>
-                            <Input id="color" type="color" defaultValue="#d50000" className="p-1 h-10"/>
+                            <Input 
+                                id="color" 
+                                type="color" 
+                                value={newCategoryColor}
+                                onChange={(e) => setNewCategoryColor(e.target.value)}
+                                className="p-1 h-10"
+                            />
                         </div>
-                        <Button className="w-full">
+                        <Button className="w-full" onClick={handleAddCategory}>
                             <PlusCircle className="mr-2 h-4 w-4" />
                             Add Category
                         </Button>
